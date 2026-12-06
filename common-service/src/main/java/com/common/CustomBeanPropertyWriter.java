@@ -1,12 +1,9 @@
 package com.common;
 
-import org.springframework.stereotype.Component;
-
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.databind.SerializerProvider;
 import com.fasterxml.jackson.databind.ser.BeanPropertyWriter;
 
-@Component
 public class CustomBeanPropertyWriter extends BeanPropertyWriter {
 	private static final long serialVersionUID = 1L;
 	private static final CustomSerializer MASK_SERIALIZER = new CustomSerializer();

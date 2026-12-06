@@ -27,9 +27,8 @@ public class ResponseBodyHandler implements ResponseBodyAdvice<Object> {
 	public @Nullable Object beforeBodyWrite(@Nullable Object body, MethodParameter methodParam,
 			MediaType mediaType, Class<? extends HttpMessageConverter<?>> converterType,
 			ServerHttpRequest request, ServerHttpResponse response) {
-		if (request instanceof ServletServerHttpRequest && response instanceof ServletServerHttpResponse) {
-			loggingService.logResponse(ServletServerHttpRequest.class.cast(request).getServletRequest(),
-					ServletServerHttpResponse.class.cast(response).getServletResponse(), body);
+		if (request instanceof ServletServerHttpRequest req && response instanceof ServletServerHttpResponse resp) {
+			loggingService.logResponse(req.getServletRequest(), resp.getServletResponse(), body);
 		}
 		return body;
 	}
